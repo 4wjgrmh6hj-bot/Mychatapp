@@ -7,9 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: |
-          xcodebuild -scheme ContentView -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO
+          swift build -c release --arch arm64 --arch x86_64
       - name: Archive
         uses: actions/upload-artifact@v4
         with:
-          name: my-ipa
-          path: build/Release-iphoneos/*.app
+          name: my-app
+          path: .build/release/ChatApp
